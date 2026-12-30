@@ -1,5 +1,12 @@
 # AI Screening Accuracy & Recruitment Funnel Intelligence Dashboard (Power BI)
+### Page 1: Executive Hiring Overview
+![Executive Hiring Overview](PowerBI_Page1_Executive_Overview.png)
 
+### Page 2: AI Screening Calibration & Accuracy
+![AI Screening Calibration](PowerBI_Page2_AI_Calibration.png)
+
+### Page 3: Client SLA Bottlenecks & Channel ROI
+![Client SLA and Channel ROI](PowerBI_Page3_Client_SLA_ROI.png)
 ## Project Overview
 Built an end-to-end recruitment analytics model for an AI-powered Applicant Tracking System (ATS) using 820+ multi-client hiring records across Jan–Dec 2026. The report evaluates hiring funnel efficiency, client SLAs, sourcing channel ROI, and how closely AI screening scores align with real human hiring outcomes.
 
