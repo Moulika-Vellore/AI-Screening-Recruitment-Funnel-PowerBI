@@ -1,0 +1,65 @@
+// ============================================================================
+// SPHINXHIRE ATS HIRING PIPELINE — POWER BI DAX MEASURES & CALCULATED TABLE
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. CALCULATED DATE TABLE (Modeling -> New Table)
+// ----------------------------------------------------------------------------
+Dim_Date = 
+ADDCOLUMNS(
+    CALENDAR(DATE(2026, 1, 1), DATE(2026, 12, 31)),
+    "Year", YEAR([Date]),
+    "Month_No", MONTH([Date]),
+    "Month_Name", FORMAT([Date], "MMM"),
+    "Year_Month", FORMAT([Date], "yyyy-mm")
+)
+
+
+// ----------------------------------------------------------------------------
+// 2. CORE KPI MEASURES (Store in Fact_Hiring_Funnel)
+// ----------------------------------------------------------------------------
+
+// Total Applications
+Total Applications = 
+COUNTROWS(Fact_Hiring_Funnel)
+
+// Total Shortlisted
+Total Shortlisted = 
+CALCULATE(
+    COUNTROWS(Fact_Hiring_Funnel),
+    Fact_Hiring_Funnel[Human_Review_Decision] = "Shortlisted"
+)
+
+// Total Offers
+Total Offers = 
+CALCULATE(
+    COUNTROWS(Fact_Hiring_Funnel),
+    Fact_Hiring_Funnel[Final_Outcome] IN {"Offer Declined", "Hired"}
+)
+
+// Total Hires
+Total Hires = 
+CALCULATE(
+    COUNTROWS(Fact_Hiring_Funnel),
+    Fact_Hiring_Funnel[Final_Outcome] = "Hired"
+)
+
+// Shortlist Rate % (Format as Percentage, 1 decimal place)
+Shortlist Rate % = 
+DIVIDE([Total Shortlisted], [Total Applications], 0)
+
+// Offer Acceptance Rate % (Format as Percentage, 2 decimal places)
+Offer Acceptance Rate % = 
+DIVIDE([Total Hires], [Total Offers], 0)
+
+// Avg Time to Hire (Format as Decimal Number, 1 decimal place)
+Avg Time to Hire = 
+AVERAGE(Fact_Hiring_Funnel[Days_to_Hire])
+
+// Cost Per Hire INR (Format as Whole Number / Currency)
+Cost Per Hire INR = 
+DIVIDE(
+    SUMX(Fact_Hiring_Funnel, RELATED(Dim_Sources[Avg_Cost_Per_Applicant_INR])),
+    [Total Hires],
+    0
+)
