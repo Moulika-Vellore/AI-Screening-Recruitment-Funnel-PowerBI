@@ -1,6 +1,6 @@
 # AI Screening & Recruitment Funnel Analytics — Power BI Dashboard
 
-An end-to-end, 3-page **Power BI Desktop** analytics solution built on the **SphinxHire ATS** recruitment dataset. This project models an AI-driven hiring pipeline using a Star Schema and DAX measures to track executive funnel conversion, AI vs. human interview calibration, client SLA compliance, and channel Cost Per Hire (ROI).
+An end-to-end, 3-page Power BI Desktop analytics solution built on a simulated multi-client ATS recruitment dataset. This project models an AI-driven hiring pipeline using a Star Schema and DAX measures to track executive funnel conversion, AI vs. human interview calibration, client SLA compliance, and channel Cost Per Hire (ROI).
 
 ---
 
